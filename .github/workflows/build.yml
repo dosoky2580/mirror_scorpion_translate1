@@ -101,7 +101,7 @@ jobs:
           find android -name "build.gradle*" -exec sed -i 's/targetSdk=/targetSdk = /g' {} +
           
           # Build APK
-          flutter build apk --release
+          flutter build apk --release --obfuscate --split-debug-info=build/debug-info  # OBFUSCATE_V1
           
           # Move output to workspace
           mkdir -p $GITHUB_WORKSPACE/output_apk

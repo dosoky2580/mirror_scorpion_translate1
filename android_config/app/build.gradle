@@ -20,26 +20,17 @@ android {
     defaultConfig {
         applicationId "com.tetocollctionway.mirror_scorpion_translate"
         minSdk 21
-        targetSdk 35
+        targetSdk 34  // PLAY_HARDENING_V1
         versionCode 1
         versionName "1.0.0"
     }
 
     buildTypes {
-        release {
-            signingConfig signingConfigs.debug
-            
-            // Enable ProGuard/R8 for obfuscation and code shrinking
+        release {  // PLAY_HARDENING_V1
             minifyEnabled true
             shrinkResources true
-            
-            // Add ProGuard rules for better protection
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            
-            // Mirror Scorpion Security: Protect against reverse engineering
-            ndk {
-                debugSymbolLevel 'NONE'
-            }
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
         }
     }
 }
